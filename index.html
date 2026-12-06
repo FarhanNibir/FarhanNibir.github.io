@@ -496,6 +496,70 @@
   .dchain { font-family: var(--mono); font-size: .66rem; margin: 8px 0 0; color: var(--muted); }
   @media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } .demo { padding: 18px; } }
 </style>
+
+<style>
+  /* ---------- Mini ERP interactive demo ---------- */
+  #erpdemo .erp-demo-shell { margin-top:20px; padding:20px; border:1px solid var(--line); border-radius:20px; background:var(--bg-2); }
+  .erp-demo-top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+  .erp-demo-top b { display:block; font-family:var(--display); font-size:1.15rem; }
+  .erp-eyebrow { display:block; color:var(--muted); font: .62rem var(--mono); letter-spacing:.12em; margin-bottom:5px; }
+  .erp-demo-status,.erp-live-tag { font: .62rem var(--mono); letter-spacing:.06em; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:6px 9px; white-space:nowrap; }
+  .erp-demo-status i { display:inline-block; width:6px; height:6px; background:#20a36b; border-radius:50%; margin-right:5px; }
+  .erp-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:16px 0; }
+  .erp-metrics>div { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; min-width:0; }
+  .erp-metrics small,.erp-metrics span { display:block; color:var(--muted); font-size:.72rem; }
+  .erp-metrics b { display:block; font:600 1.35rem var(--display); margin:4px 0; overflow-wrap:anywhere; }
+  .erp-workspace { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr); gap:14px; }
+  .erp-panel { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:17px; min-width:0; }
+  .erp-panel-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; }
+  .erp-panel h4 { font:600 1.02rem var(--display); margin:0; }
+  .erp-doc-no { color:var(--muted); font: .66rem var(--mono); }
+  .erp-label { display:block; color:var(--muted); font-size:.72rem; margin:0 0 6px; }
+  .erp-control { width:100%; min-width:0; background:var(--bg-2); border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:10px 11px; font:inherit; font-size:.82rem; outline:none; }
+  .erp-control:focus { border-color:var(--accent); }
+  .erp-add-row { display:grid; grid-template-columns:minmax(0,1fr) 88px 40px; gap:9px; align-items:end; margin-top:13px; }
+  .erp-add-btn { height:40px; border:0; border-radius:8px; background:var(--ink); color:var(--bg); font-size:1.35rem; cursor:pointer; }
+  .erp-table-wrap { overflow-x:auto; margin-top:18px; }
+  .erp-table { width:100%; border-collapse:collapse; font-size:.76rem; white-space:nowrap; }
+  .erp-table th { text-align:left; color:var(--muted); font: .61rem var(--mono); padding:8px 6px; border-bottom:1px solid var(--line); }
+  .erp-table td { padding:10px 6px; border-bottom:1px solid var(--line); }
+  .erp-table .right { text-align:right; }
+  .erp-remove { border:0; background:transparent; color:var(--muted); cursor:pointer; font-size:1rem; }
+  .erp-empty { text-align:center; color:var(--muted); padding:20px !important; }
+  .erp-totals { max-width:260px; margin:14px 0 0 auto; }
+  .erp-totals div { display:flex; justify-content:space-between; gap:14px; padding:5px 0; color:var(--muted); font-size:.78rem; }
+  .erp-totals b { color:var(--ink); font-weight:600; }
+  .erp-totals .grand { border-top:1px solid var(--line); margin-top:5px; padding-top:10px; color:var(--ink); font-weight:700; font-size:.86rem; }
+  .erp-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .erp-primary,.erp-secondary { border-radius:99px; padding:10px 15px; font:600 .77rem var(--body); cursor:pointer; }
+  .erp-primary { background:var(--ink); color:var(--bg); border:1px solid var(--ink); }
+  .erp-primary span { margin-left:12px; }
+  .erp-secondary { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .erp-primary:disabled { opacity:.38; cursor:not-allowed; }
+  .erp-message { color:var(--muted); background:var(--bg-2); border-radius:9px; padding:10px 12px; font-size:.74rem; margin:12px 0 0; min-height:2.7em; }
+  .erp-message.bad { color:#c44b43; }
+  .erp-stock-list { display:grid; gap:10px; }
+  .erp-stock-item { display:grid; grid-template-columns:1fr auto; gap:3px 10px; font-size:.75rem; }
+  .erp-stock-item span { color:var(--muted); }
+  .erp-stock-item b { font-weight:600; }
+  .erp-stock-bar { grid-column:1/-1; height:5px; border-radius:9px; background:var(--bg-2); overflow:hidden; }
+  .erp-stock-bar i { display:block; height:100%; background:var(--accent); border-radius:9px; transition:width .25s; }
+  .erp-journal-head { border-top:1px solid var(--line); margin-top:20px; padding-top:16px; }
+  .erp-journal-head small { display:block; color:var(--muted); font-size:.7rem; margin-top:4px; }
+  .erp-journal { margin-top:10px; }
+  .erp-journal-empty { padding:16px; text-align:center; border:1px dashed var(--line); border-radius:9px; color:var(--muted); font-size:.73rem; line-height:1.6; }
+  .erp-journal table { width:100%; border-collapse:collapse; font-size:.7rem; }
+  .erp-journal th,.erp-journal td { padding:7px 4px; text-align:left; border-bottom:1px solid var(--line); }
+  .erp-journal th { color:var(--muted); font: .6rem var(--mono); }
+  .erp-journal td:last-child,.erp-journal th:last-child { text-align:right; }
+  .erp-balance { margin-top:9px; color:var(--muted); font: .65rem var(--mono); text-align:right; }
+  .erp-balance span { padding:0 5px; }
+  .erp-demo-foot { color:var(--muted); font-size:.7rem; margin-top:14px; }
+  .erp-demo-foot i { margin-right:5px; }
+  @media(max-width:850px) { .erp-workspace { grid-template-columns:1fr; } }
+  @media(max-width:600px) { #erpdemo .erp-demo-shell { padding:12px; } .erp-metrics { grid-template-columns:repeat(2,1fr); } .erp-panel { padding:13px; } .erp-add-row { grid-template-columns:minmax(0,1fr) 72px 38px; } .erp-demo-status { font-size:.53rem; } }
+</style>
+
 </head>
 <body>
 <div id="progress"></div>
@@ -570,7 +634,7 @@
   <div class="stats">
     <div class="stat reveal"><b><span data-count="years">2</span><sup>+</sup></b><span>Years building software</span></div>
     <div class="stat reveal d1"><b><span data-count="4">4</span></b><span>Roles across dev &amp; IT</span></div>
-    <div class="stat reveal d2"><b><span data-count="8">8</span></b><span>Featured projects</span></div>
+    <div class="stat reveal d2"><b><span data-count="9">9</span></b><span>Featured projects</span></div>
     <div class="stat reveal d3"><b><span data-count="2">2</span></b><span>Core stacks: Laravel &amp; Django</span></div>
   </div>
 </div>
@@ -744,50 +808,56 @@
       <button data-f="embedded">Embedded</button>
     </div>
     <div class="proj-grid">
+      <a class="proj reveal" data-cat="web" href="https://github.com/FarhanNibir/Mini-ERP" aria-label="View Mini ERP project details">
+        <div class="proj-art a2" data-n="01"><i class="fa-solid fa-chart-line"></i><img class="shot" src="images/portfolio/16.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
+        <div class="proj-body"><h3>Mini ERP <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
+          <p>A Django and PostgreSQL-based Trading &amp; Distribution ERP with company management, product catalog, inventory, purchasing, sales and double-entry accounting. Currently in active development.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">Bootstrap</span><span class="tag">ERP</span></div></div>
+      </a>
       <a class="proj reveal" data-cat="web" href="https://github.com/FarhanNibir/docflow" target="_blank" rel="noopener">
-        <div class="proj-art a4" data-n="01"><i class="fa-solid fa-file-signature"></i><img class="shot" src="images/portfolio/15.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
+        <div class="proj-art a4" data-n="02"><i class="fa-solid fa-file-signature"></i><img class="shot" src="images/portfolio/15.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
         <div class="proj-body"><h3>DocFlow <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
           <p>AI document automation prototype. Client data becomes section-by-section AI drafts in a fixed-layout PDF, then goes through reviewer approval, signature and seal, with a tamper-evident audit trail.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">ReportLab</span><span class="tag">Pydantic</span><span class="tag">OpenAI / Gemini</span></div></div>
       </a>
       <a class="proj reveal d1" data-cat="web" href="https://github.com/FarhanNibir/donor-finder" target="_blank" rel="noopener">
-        <div class="proj-art a6" data-n="02"><i class="fa-solid fa-droplet"></i><img class="shot" src="images/portfolio/14.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
+        <div class="proj-art a6" data-n="03"><i class="fa-solid fa-droplet"></i><img class="shot" src="images/portfolio/14.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
         <div class="proj-body"><h3>Donor Finder <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
           <p>Blood donor finder where donors register with their location and people in need can search for available donors nearby. Donors rest automatically for 4 months after giving blood.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">SQLite</span><span class="tag">Bootstrap</span><span class="tag">JS</span></div></div>
       </a>
       <a class="proj reveal d2" data-cat="web" href="https://github.com/FarhanNibir/Easy-Clothing-Mart" target="_blank" rel="noopener">
-        <div class="proj-art a1" data-n="03"><i class="fa-solid fa-bag-shopping"></i><img class="shot" src="images/portfolio/11.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
+        <div class="proj-art a1" data-n="04"><i class="fa-solid fa-bag-shopping"></i><img class="shot" src="images/portfolio/11.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
         <div class="proj-body"><h3>Easy Clothing Mart <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
           <p>Online clothing store with a built-in chatbot, Alice, that answers customer questions and makes shopping smoother.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div></div>
       </a>
       <a class="proj reveal" data-cat="web" href="https://github.com/FarhanNibir/On-Demand-Service/tree/master/On_Demand_Service" target="_blank" rel="noopener">
-        <div class="proj-art a2" data-n="04"><i class="fa-solid fa-screwdriver-wrench"></i><img class="shot" src="images/portfolio/10.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
+        <div class="proj-art a2" data-n="05"><i class="fa-solid fa-screwdriver-wrench"></i><img class="shot" src="images/portfolio/10.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
         <div class="proj-body"><h3>On Demand Service <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
           <p>Marketplace where people can find job opportunities and connect with skilled workers for specific tasks.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div></div>
       </a>
       <a class="proj reveal d1" data-cat="web" href="https://farhannibir.github.io/Cropper" target="_blank" rel="noopener">
-        <div class="proj-art a3" data-n="05"><i class="fa-solid fa-crop-simple"></i><img class="shot" src="images/portfolio/13.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
+        <div class="proj-art a3" data-n="06"><i class="fa-solid fa-crop-simple"></i><img class="shot" src="images/portfolio/13.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
         <div class="proj-body"><h3>Image Cropper <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
           <p>Browser-based tool to crop images and PDFs. Select multiple areas, extract text with OCR, and export the crops as a ZIP or a single PDF.</p>
           <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">PDF.js</span><span class="tag">OCR</span></div></div>
       </a>
       <a class="proj reveal d2" data-cat="desktop" href="https://github.com/FarhanNibir/Library-Management-System/tree/main/ProjectGUI" target="_blank" rel="noopener">
-        <div class="proj-art a4" data-n="06"><i class="fa-solid fa-book-open"></i><img class="shot" src="images/portfolio/2.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
+        <div class="proj-art a4" data-n="07"><i class="fa-solid fa-book-open"></i><img class="shot" src="images/portfolio/2.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
         <div class="proj-body"><h3>Library Management System <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
           <p>Desktop app with a graphical interface where librarians and students manage records, search for books and borrow them.</p>
           <div class="tags"><span class="tag">Java</span><span class="tag">CSS</span></div></div>
       </a>
       <a class="proj reveal" data-cat="desktop" href="https://github.com/FarhanNibir/STUDENT-RECORD-SYSTEM" target="_blank" rel="noopener">
-        <div class="proj-art a5" data-n="07"><i class="fa-solid fa-user-graduate"></i><img class="shot" src="images/portfolio/1.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
+        <div class="proj-art a5" data-n="08"><i class="fa-solid fa-user-graduate"></i><img class="shot" src="images/portfolio/1.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
         <div class="proj-body"><h3>Student Record System <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
           <p>Command-line program that keeps student records in a text file, with add, view, update and delete operations.</p>
           <div class="tags"><span class="tag">C</span></div></div>
       </a>
       <a class="proj reveal d1" data-cat="embedded" href="https://github.com/FarhanNibir/Smart-Road-Safety" target="_blank" rel="noopener">
-        <div class="proj-art a6" data-n="08"><i class="fa-solid fa-road"></i><img class="shot" src="images/portfolio/12.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
+        <div class="proj-art a6" data-n="09"><i class="fa-solid fa-road"></i><img class="shot" src="images/portfolio/12.jpg" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-shot')"></div>
         <div class="proj-body"><h3>Smart Road Safety <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
           <p>Embedded road safety system for mountain U-turns, built with ultrasonic sensors, LED displays and warning lights.</p>
           <div class="tags"><span class="tag">C++</span><span class="tag">Arduino</span></div></div>
@@ -829,6 +899,49 @@
           <div class="dlog" id="dLog" aria-label="Audit log"></div>
           <p class="dchain" id="dChain"></p>
         </div>
+      </div>
+    </div>
+
+    <div class="demo reveal" id="erpdemo">
+      <div class="demo-head">
+        <h3>Try the Mini ERP workflow</h3>
+        <span class="demo-note">Interactive browser simulation · Sample company data · No database connection</span>
+      </div>
+      <div class="erp-demo-shell">
+        <div class="erp-demo-top">
+          <div><span class="erp-eyebrow">TRADING &amp; DISTRIBUTION</span><b>Nibir Trading Co.</b></div>
+          <span class="erp-demo-status"><i></i> DEMO ENVIRONMENT</span>
+        </div>
+        <div class="erp-metrics">
+          <div><small>Products</small><b>3</b><span>Active items</span></div>
+          <div><small>Stock units</small><b id="erpStockTotal">145</b><span>Across sample SKUs</span></div>
+          <div><small>Sales today</small><b id="erpSalesTotal">৳ 0</b><span>Posted in this demo</span></div>
+          <div><small>Invoices</small><b id="erpInvoiceCount">0</b><span>Posted transactions</span></div>
+        </div>
+        <div class="erp-workspace">
+          <section class="erp-panel">
+            <div class="erp-panel-head"><div><span class="erp-eyebrow">SALES</span><h4>Create sales invoice</h4></div><span class="erp-doc-no" id="erpInvoiceNo">SI-DEMO-001</span></div>
+            <label class="erp-label" for="erpCustomer">Customer</label>
+            <select id="erpCustomer" class="erp-control"><option>Northstar Office Supplies</option><option>Metro Retail Ltd.</option><option>Greenfield Traders</option></select>
+            <div class="erp-add-row">
+              <div><label class="erp-label" for="erpProduct">Product</label><select id="erpProduct" class="erp-control"><option value="paper">A4 Paper Ream · ৳ 420</option><option value="toner">Laser Toner · ৳ 2,800</option><option value="pen">Ballpoint Pen Box · ৳ 180</option></select></div>
+              <div><label class="erp-label" for="erpQty">Quantity</label><input id="erpQty" class="erp-control" type="number" min="1" step="1" value="2"></div>
+              <button class="erp-add-btn" id="erpAdd" type="button" aria-label="Add product">+</button>
+            </div>
+            <div class="erp-table-wrap"><table class="erp-table"><thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th class="right">Amount</th><th></th></tr></thead><tbody id="erpLines"><tr><td colspan="5" class="erp-empty">Add products to start an invoice.</td></tr></tbody></table></div>
+            <div class="erp-totals"><div><span>Subtotal</span><b id="erpSubtotal">৳ 0.00</b></div><div><span>VAT (5%)</span><b id="erpVat">৳ 0.00</b></div><div class="grand"><span>Invoice total</span><b id="erpTotal">৳ 0.00</b></div></div>
+            <div class="erp-actions"><button id="erpPost" class="erp-primary" type="button" disabled>Post sales invoice <span>→</span></button><button id="erpReset" class="erp-secondary" type="button">Reset demo</button></div>
+            <p id="erpMessage" class="erp-message" role="status" aria-live="polite">Add at least one item. Posting checks stock and creates the sample accounting entries.</p>
+          </section>
+          <section class="erp-panel erp-side-panel">
+            <div class="erp-panel-head"><div><span class="erp-eyebrow">INVENTORY</span><h4>Warehouse stock</h4></div><span class="erp-live-tag">LIVE DEMO</span></div>
+            <div id="erpStockList" class="erp-stock-list"></div>
+            <div class="erp-journal-head"><span class="erp-eyebrow">ACCOUNTING</span><h4>Journal entry preview</h4><small>Generated when the invoice is posted</small></div>
+            <div id="erpJournal" class="erp-journal"><div class="erp-journal-empty">No journal entry yet.<br>Post an invoice to see the double-entry impact.</div></div>
+            <div class="erp-balance" id="erpBalance">Debits ৳ 0.00 <span>·</span> Credits ৳ 0.00</div>
+          </section>
+        </div>
+        <div class="erp-demo-foot"><i class="fa-solid fa-circle-info"></i> Demonstration only. Figures, customers, products and journal entries are fictional and reset when the page reloads.</div>
       </div>
     </div>
     <div class="more reveal">
@@ -1128,7 +1241,25 @@
      The order here must match the order of the project cards in the grid. */
   var CASES = [
     {
-      title: 'DocFlow', cat: 'Web application',
+      title: 'Mini ERP', cat: 'Web application · In active development',
+      desc: 'A multi-module Trading & Distribution ERP built with Django and PostgreSQL. The project brings core business operations—products, inventory, purchasing, sales and accounting—into one integrated application.',
+      stack: ['Python 3.10', 'Django 5.2', 'PostgreSQL 18', 'Bootstrap 5.3', 'JavaScript'],
+      link: 'https://github.com/FarhanNibir/Mini-ERP',
+      problem: 'Small and growing trading businesses need connected workflows for purchasing, stock control, sales and financial records. Keeping these operations separate makes it harder to maintain accurate stock and accounting information.',
+      role: 'Personal project, designed and developed incrementally: database models, business rules, Django views and forms, inventory services, sales workflows and accounting integration.',
+      highlights: [
+        'Company, branch and financial-year foundations for organizing business operations',
+        'Product catalog with categories and units, plus supplier and customer management',
+        'Warehouse management, stock movements and a stock ledger with posting validation',
+        'Purchase orders and purchase invoices with inventory receipt posting',
+        'Sales orders and sales invoices with stock deduction and posting controls',
+        'Chart of Accounts, journal entries, debit-credit validation and initial financial reports',
+        'Sales invoice posting integrates inventory cost calculations with double-entry accounting entries'
+      ],
+      learned: 'Building interconnected ERP workflows requires consistent business rules across modules, transactional database operations, stock validation and balanced accounting entries. The system is still being expanded; purchase accounting, payments, returns, additional reports and production hardening remain on the roadmap.'
+    },
+    {
+      title: 'DocFlow' , cat: 'Web application',
       desc: 'AI document automation prototype. Client data becomes section-by-section AI drafts in a fixed-layout PDF, then goes through reviewer approval, signature and seal, with a tamper-evident audit trail.',
       stack: ['Python', 'Django', 'ReportLab', 'Pydantic', 'OpenAI / Gemini API', 'pytest'],
       link: 'https://github.com/FarhanNibir/docflow',
@@ -1193,9 +1324,13 @@
     if (c.role) section('My role', el('p', '', c.role));
     if (c.highlights && c.highlights.length) { var ul = el('ul'); c.highlights.forEach(function (t) { ul.appendChild(el('li', '', t)); }); section('Highlights', ul); }
     if (c.learned) section('What I learned', el('p', '', c.learned));
-    var a = el('a', 'btn btn-solid'); a.href = c.link; a.target = '_blank'; a.rel = 'noopener';
-    a.innerHTML = '<i class="fa-brands fa-github"></i> View source on GitHub';
-    caseBody.appendChild(a);
+    if (c.link) {
+      var a = el('a', 'btn btn-solid'); a.href = c.link; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = '<i class="fa-brands fa-github"></i> View source on GitHub';
+      caseBody.appendChild(a);
+    } else {
+      caseBody.appendChild(el('span', 'tag', 'In active development · Source repository not yet linked'));
+    }
     lastFocus = document.activeElement;
     caseEl.classList.add('open'); document.body.style.overflow = 'hidden';
     $('#caseX').focus();
@@ -1448,5 +1583,67 @@
   init(); render();
 })();
 </script>
+
+<script>
+(function () {
+  var root = document.getElementById('erpdemo');
+  if (!root) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var catalog = {
+    paper: { name:'A4 Paper Ream', price:420, cost:300, stock:80 },
+    toner: { name:'Laser Toner', price:2800, cost:2100, stock:25 },
+    pen: { name:'Ballpoint Pen Box', price:180, cost:110, stock:40 }
+  };
+  var stock, lines, posted, sales, invoices;
+  var money = function (n) { return '৳ ' + Number(n).toLocaleString('en-BD', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  function reset() { stock = {paper:80, toner:25, pen:40}; lines = []; posted = false; sales = 0; invoices = 0; render(); message('Add at least one item. Posting checks stock and creates the sample accounting entries.'); }
+  function message(t, bad) { $('erpMessage').textContent = t; $('erpMessage').className = 'erp-message' + (bad ? ' bad' : ''); }
+  function totals() { var sub = lines.reduce(function (a, x) { return a + x.qty * catalog[x.id].price; }, 0); var vat = Math.round(sub * .05 * 100) / 100; return {sub:sub, vat:vat, total:sub+vat}; }
+  function renderStock() {
+    $('erpStockList').innerHTML = Object.keys(catalog).map(function (id) { var p = catalog[id], n = stock[id]; return '<div class="erp-stock-item"><b>' + p.name + '</b><span>' + n + ' units</span><div class="erp-stock-bar"><i style="width:' + Math.max(0, n / p.stock * 100) + '%"></i></div></div>'; }).join('');
+    $('erpStockTotal').textContent = Object.keys(stock).reduce(function (a,k) { return a + stock[k]; },0);
+  }
+  function renderJournal() {
+    if (!posted) { $('erpJournal').innerHTML = '<div class="erp-journal-empty">No journal entry yet.<br>Post an invoice to see the double-entry impact.</div>'; $('erpBalance').textContent = 'Debits ৳ 0.00 · Credits ৳ 0.00'; return; }
+    var t = totals(), cogs = lines.reduce(function (a,x) { return a + x.qty * catalog[x.id].cost; },0);
+    var rows = [['1130 · Accounts Receivable',t.total,0],['4100 · Sales Revenue',0,t.sub],['2120 · Output VAT',0,t.vat],['5100 · Cost of Goods Sold',cogs,0],['1140 · Inventory',0,cogs]];
+    $('erpJournal').innerHTML = '<table><thead><tr><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody>' + rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+(r[1]?money(r[1]):'—')+'</td><td>'+(r[2]?money(r[2]):'—')+'</td></tr>';}).join('') + '</tbody></table>';
+    var debit = t.total + cogs, credit = t.sub + t.vat + cogs;
+    $('erpBalance').textContent = 'Debits ' + money(debit) + ' · Credits ' + money(credit) + (Math.abs(debit-credit)<.001 ? ' ✓ Balanced' : '');
+  }
+  function render() {
+    var t = totals();
+    $('erpLines').innerHTML = lines.length ? lines.map(function(x,i){var p=catalog[x.id];return '<tr><td>'+p.name+'</td><td>'+x.qty+'</td><td>'+money(p.price)+'</td><td class="right">'+money(x.qty*p.price)+'</td><td><button class="erp-remove" type="button" data-remove="'+i+'" aria-label="Remove '+p.name+'" '+(posted?'disabled':'')+'>×</button></td></tr>';}).join('') : '<tr><td colspan="5" class="erp-empty">Add products to start an invoice.</td></tr>';
+    $('erpSubtotal').textContent = money(t.sub); $('erpVat').textContent = money(t.vat); $('erpTotal').textContent = money(t.total);
+    $('erpPost').disabled = posted || !lines.length;
+    $('erpAdd').disabled = posted;
+    $('erpCustomer').disabled = posted; $('erpProduct').disabled = posted; $('erpQty').disabled = posted;
+    $('erpSalesTotal').textContent = money(sales); $('erpInvoiceCount').textContent = invoices;
+    renderStock(); renderJournal();
+  }
+  $('erpAdd').addEventListener('click', function () {
+    if (posted) return;
+    var id = $('erpProduct').value, qty = Number($('erpQty').value);
+    if (!Number.isInteger(qty) || qty < 1) { message('Enter a whole-number quantity greater than zero.', true); return; }
+    var existing = lines.find(function(x){return x.id===id;});
+    var requested = qty + (existing ? existing.qty : 0);
+    if (requested > stock[id]) { message('Not enough stock. Available: ' + stock[id] + ' units.', true); return; }
+    if (existing) existing.qty += qty; else lines.push({id:id,qty:qty});
+    message(catalog[id].name + ' added to the draft invoice.'); render();
+  });
+  $('erpLines').addEventListener('click', function(e){var b=e.target.closest('[data-remove]');if(!b||posted)return;lines.splice(Number(b.getAttribute('data-remove')),1);render();});
+  $('erpPost').addEventListener('click', function () {
+    if (posted || !lines.length) return;
+    var insufficient = lines.find(function(x){return x.qty>stock[x.id];});
+    if (insufficient) { message('Posting blocked: insufficient stock for ' + catalog[insufficient.id].name + '.', true); return; }
+    var t=totals(); lines.forEach(function(x){stock[x.id]-=x.qty;});
+    posted=true; sales+=t.total; invoices++;
+    message('Invoice posted successfully in this simulation. Stock was deducted and a balanced journal entry was generated.'); render();
+  });
+  $('erpReset').addEventListener('click', function(){reset();});
+  reset();
+})();
+</script>
+
 </body>
 </html>
